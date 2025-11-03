@@ -1,0 +1,30 @@
+<section class="auth-page row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <h1 class="h3 mb-4 text-center fw-semibold">Forgot Password</h1>
+
+    <form method="post" action="/auth/forgot" class="card card-body gap-3 auth-card">
+      <input type="hidden" name="_csrf" value="{{csrfToken}}">
+      <p class="text-muted mb-0">
+        Enter your email address and we will send you a reset link.
+      </p>
+
+      <div class="form-floating">
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          placeholder="name@example.com"
+          required
+        >
+        <label for="email">Email address</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Send reset link</button>
+    </form>
+
+    <p class="mt-3 text-center">
+      <a href="/auth/login">Back to login</a>
+    </p>
+  </div>
+</section>

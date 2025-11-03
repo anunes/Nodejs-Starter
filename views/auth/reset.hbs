@@ -1,0 +1,47 @@
+<section class="auth-page row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <h1 class="h3 mb-4 text-center fw-semibold">Reset Password</h1>
+
+    {{#if token}}
+      <form
+        method="post"
+        action="/auth/reset/{{token}}"
+        class="card card-body gap-3 auth-card"
+      >
+        <input type="hidden" name="_csrf" value="{{csrfToken}}">
+        <div class="form-floating">
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            placeholder="New password"
+            required
+          >
+          <label for="password">New password</label>
+        </div>
+
+        <div class="form-floating">
+          <input
+            type="password"
+            class="form-control"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Confirm password"
+            required
+          >
+          <label for="confirmPassword">Confirm password</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update password</button>
+      </form>
+    {{else}}
+      <div class="card card-body auth-card">
+        <p class="mb-0">
+          That reset link is no longer valid. Please request a new one.
+        </p>
+        <a class="btn btn-link px-0 mt-3" href="/auth/forgot">Request reset</a>
+      </div>
+    {{/if}}
+  </div>
+</section>

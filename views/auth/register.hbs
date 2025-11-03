@@ -1,0 +1,63 @@
+<section class="auth-page row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <h1 class="h3 mb-4 text-center fw-semibold">Create an Account</h1>
+
+    <form method="post" action="/auth/register"
+      class="card card-body gap-3 auth-card">
+      <input type="hidden" name="_csrf" value="{{csrfToken}}">
+      <div class="form-floating">
+        <input
+          type="text"
+          class="form-control"
+          id="name"
+          name="name"
+          placeholder="Jane Doe"
+          value="{{values.name}}"
+          required>
+        <label for="name">Full name</label>
+      </div>
+
+      <div class="form-floating">
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          placeholder="name@example.com"
+          value="{{values.email}}"
+          required>
+        <label for="email">Email address</label>
+      </div>
+
+      <div class="form-floating">
+        <input
+          type="password"
+          class="form-control"
+          id="password"
+          name="password"
+          placeholder="Password"
+          required>
+        <label for="password">Password</label>
+        <div class="form-text">At least 6 characters.</div>
+      </div>
+
+      <div class="form-floating">
+        <input
+          type="password"
+          class="form-control"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="Confirm password"
+          required>
+        <label for="confirmPassword">Confirm password</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Create account</button>
+    </form>
+
+    <p class="mt-3 text-center">
+      Already have an account?
+      <a href="/auth/login">Login</a>
+    </p>
+  </div>
+</section>
